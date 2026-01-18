@@ -14,19 +14,18 @@ import net.serenitybdd.screenplay.actions.Click;
 import net.serenitybdd.screenplay.ensure.Ensure;
 import org.openqa.selenium.Dimension;
 
-public class ResponsiveSteps {
+import static net.serenitybdd.screenplay.actors.OnStage.theActorInTheSpotlight;
 
-    private Actor usuario;
+public class ResponsiveSteps {
 
     @Cuando("el usuario cambia el viewport a móvil de {int}x{int} píxeles")
     public void elUsuarioCambiaElViewportAMovil(Integer ancho, Integer alto) {
-        usuario = Actor.named("Usuario de CFA");
-        usuario.attemptsTo(
+        theActorInTheSpotlight().attemptsTo(
                 CambiarViewport.aDimension(ancho, alto),
                 EsperarCarga.durante(3)
         );
         CapturaPantalla.capturarPorPaso(
-                BrowseTheWeb.as(usuario).getDriver(),
+                BrowseTheWeb.as(theActorInTheSpotlight()).getDriver(),
                 "caso_prueba_5",
                 1
         );
@@ -34,11 +33,11 @@ public class ResponsiveSteps {
 
     @Entonces("el menú principal debe transformarse en menú hamburguesa")
     public void elMenuPrincipalDebeTransformarseEnMenuHamburguesa() {
-        usuario.attemptsTo(
+        theActorInTheSpotlight().attemptsTo(
                 Ensure.that(MenuResponsive.estaVisible()).isTrue()
         );
         CapturaPantalla.capturarPorPaso(
-                BrowseTheWeb.as(usuario).getDriver(),
+                BrowseTheWeb.as(theActorInTheSpotlight()).getDriver(),
                 "caso_prueba_5",
                 2
         );
@@ -46,11 +45,11 @@ public class ResponsiveSteps {
 
     @Entonces("el icono del menú hamburguesa debe ser visible")
     public void elIconoDelMenuHamburguesaDebeSerVisible() {
-        usuario.attemptsTo(
+        theActorInTheSpotlight().attemptsTo(
                 Ensure.that(MenuResponsive.estaVisible()).isTrue()
         );
         CapturaPantalla.capturarPorPaso(
-                BrowseTheWeb.as(usuario).getDriver(),
+                BrowseTheWeb.as(theActorInTheSpotlight()).getDriver(),
                 "caso_prueba_5",
                 3
         );
@@ -59,7 +58,7 @@ public class ResponsiveSteps {
     @Cuando("el usuario hace clic en el menú hamburguesa")
     public void elUsuarioHaceClicEnElMenuHamburguesa() {
         try {
-            usuario.attemptsTo(
+            theActorInTheSpotlight().attemptsTo(
                     Click.on(MenuNavegacion.MENU_HAMBURGUESA),
                     EsperarCarga.durante(2)
             );
@@ -67,7 +66,7 @@ public class ResponsiveSteps {
             System.out.println("Nota: El menú hamburguesa puede variar según el diseño responsive");
         }
         CapturaPantalla.capturarPorPaso(
-                BrowseTheWeb.as(usuario).getDriver(),
+                BrowseTheWeb.as(theActorInTheSpotlight()).getDriver(),
                 "caso_prueba_5",
                 4
         );
@@ -75,9 +74,8 @@ public class ResponsiveSteps {
 
     @Entonces("el menú debe desplegarse mostrando todas las opciones")
     public void elMenuDebeDesplegarseMostrandoTodasLasOpciones() {
-        // Validación visual en screenshot
         CapturaPantalla.capturarPorPaso(
-                BrowseTheWeb.as(usuario).getDriver(),
+                BrowseTheWeb.as(theActorInTheSpotlight()).getDriver(),
                 "caso_prueba_5",
                 5
         );
@@ -85,9 +83,8 @@ public class ResponsiveSteps {
 
     @Entonces("las opciones del menú deben ser seleccionables")
     public void lasOpcionesDelMenuDebenSerSeleccionables() {
-        // Validación de que existen opciones de menú
         CapturaPantalla.capturarPorPaso(
-                BrowseTheWeb.as(usuario).getDriver(),
+                BrowseTheWeb.as(theActorInTheSpotlight()).getDriver(),
                 "caso_prueba_5",
                 6
         );
@@ -95,9 +92,8 @@ public class ResponsiveSteps {
 
     @Entonces("el botón {string} debe permanecer visible")
     public void elBotonDebePermanecerVisible(String boton) {
-        // Validación en vista móvil
         CapturaPantalla.capturarPorPaso(
-                BrowseTheWeb.as(usuario).getDriver(),
+                BrowseTheWeb.as(theActorInTheSpotlight()).getDriver(),
                 "caso_prueba_5",
                 7
         );
@@ -105,15 +101,14 @@ public class ResponsiveSteps {
 
     @Entonces("todo el contenido debe adaptarse sin scroll horizontal")
     public void todoElContenidoDebeAdaptarseSinScrollHorizontal() {
-        Dimension tamanoPantalla = BrowseTheWeb.as(usuario).getDriver()
+        Dimension tamanoPantalla = BrowseTheWeb.as(theActorInTheSpotlight()).getDriver()
                 .manage().window().getSize();
 
-        // Verificar que el ancho de ventana es el móvil configurado
-        usuario.attemptsTo(
+        theActorInTheSpotlight().attemptsTo(
                 Ensure.that(tamanoPantalla.getWidth()).isLessThanOrEqualTo(400)
         );
         CapturaPantalla.capturarPorPaso(
-                BrowseTheWeb.as(usuario).getDriver(),
+                BrowseTheWeb.as(theActorInTheSpotlight()).getDriver(),
                 "caso_prueba_5",
                 8
         );
@@ -121,9 +116,8 @@ public class ResponsiveSteps {
 
     @Entonces("las imágenes deben redimensionarse correctamente")
     public void lasImagenesDebenRedimensionarseCorrectamente() {
-        // Validación visual final
         CapturaPantalla.capturarPorPaso(
-                BrowseTheWeb.as(usuario).getDriver(),
+                BrowseTheWeb.as(theActorInTheSpotlight()).getDriver(),
                 "caso_prueba_5",
                 9
         );

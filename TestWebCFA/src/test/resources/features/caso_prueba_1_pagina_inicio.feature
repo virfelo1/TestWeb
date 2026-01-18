@@ -11,6 +11,7 @@ Característica: Verificación de carga y elementos principales de la página de
   @Smoke
   Escenario: Verificar carga completa de la página de inicio
     Cuando el usuario navega a la URL "https://www.cfa.com.co/"
+    Y cierra el popup publicitario si aparece
     Entonces la página debe cargar completamente en menos de 10 segundos
     Y el logo de CFA debe ser visible
     Y el menú de navegación principal debe mostrarse con todas las opciones

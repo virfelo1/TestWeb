@@ -1,6 +1,7 @@
 package com.cfa.automation.tasks;
 
 import com.cfa.automation.interactions.AbrirPagina;
+import com.cfa.automation.interactions.CerrarPopup;
 import com.cfa.automation.interactions.EsperarCarga;
 import com.cfa.automation.utils.Constantes;
 import net.serenitybdd.screenplay.Actor;

@@ -10,6 +10,7 @@ Característica: Validación de acceso a la Oficina Virtual
 
   Escenario: Acceder a la Oficina Virtual desde el botón de inicio
     Cuando el usuario hace clic en "Ingreso Oficina Virtual"
+    Y cambia a la nueva pestaña abierta
     Entonces debe redirigir a "https://cfavirtual.com.co/home"
     Y la página de Oficina Virtual debe cargar completamente
     Y deben mostrarse campos de usuario y contraseña
