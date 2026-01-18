@@ -1,0 +1,101 @@
+plugins {
+    id 'java'
+    id 'net.serenity-bdd.serenity-gradle-plugin' version '4.0.21'
+}
+
+group 'com.cfa'
+version '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Serenity BDD
+    implementation 'net.serenity-bdd:serenity-core:4.0.21'
+    implementation 'net.serenity-bdd:serenity-cucumber:4.0.21'
+    implementation 'net.serenity-bdd:serenity-screenplay:4.0.21'
+    implementation 'net.serenity-bdd:serenity-screenplay-webdriver:4.0.21'
+    implementation 'net.serenity-bdd:serenity-ensure:4.0.21'
+
+    // WebDriver
+    implementation 'io.github.bonigarcia:webdrivermanager:5.6.2'
+
+    // JUnit 4 (@RunWith)
+    testImplementation 'junit:junit:4.13.2'
+
+    // Test dependencies
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.0'
+    testRuntimeOnly 'org.junit.vintage:junit-vintage-engine:5.10.0'
+    testImplementation 'org.assertj:assertj-core:3.24.2'
+
+    // Logging
+    implementation 'org.slf4j:slf4j-simple:2.0.9'
+
+    // Assertions
+    testImplementation 'org.assertj:assertj-core:3.25.1'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+test {
+    useJUnitPlatform()
+    testLogging {
+        events "passed", "skipped", "failed"
+        exceptionFormat "full"
+    }
+    systemProperties = System.properties
+}
+
+
+gradle.startParameter.continueOnFailure = true
+
+serenity {
+    reports = ["single-page-html", "json"]
+    requirementsDir = "src/test/resources/features"
+}
+
+tasks.register('ejecutarPruebas', Test) {
+    group = 'cfa'
+    description = 'Ejecuta todos los casos de prueba de CFA'
+
+    systemProperty "webdriver.driver", System.getProperty("webdriver.driver", "chrome")
+    systemProperty "headless.mode", System.getProperty("headless.mode", "false")
+    systemProperty "cucumber.filter.tags", System.getProperty("cucumber.filter.tags", "")
+
+    finalizedBy 'aggregate'
+}
+
+// Tarea para crear JAR ejecutable
+tasks.register('fatJar', Jar) {
+    group = 'cfa'
+    description = 'Crea un JAR ejecutable con todas las dependencias'
+
+    archiveClassifier = 'all'
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
+    manifest {
+        attributes(
+                'Main-Class': 'com.cfa.automation.runners.RunnerTest',
+                'Implementation-Version': project.version
+        )
+    }
+
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+
+    with jar
+}
+
+// Limpieza de reportes anteriores
+tasks.register('limpiarReportes', Delete) {
+    group = 'cfa'
+    description = 'Elimina reportes anteriores'
+    delete 'target/site/serenity'
+}
+
+defaultTasks 'clean', 'test', 'aggregate'
