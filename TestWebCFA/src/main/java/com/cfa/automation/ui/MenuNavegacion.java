@@ -5,14 +5,19 @@ import org.openqa.selenium.By;
 
 public class MenuNavegacion {
 
-    public static final Target MENU_HAMBURGUESA = Target.the("Icono de menú hamburguesa")
-            .located(By.cssSelector("button.menu-toggle, .navbar-toggle, .mobile-menu-toggle, [class*='hamburger']"));
+    public static final Target MENU_HAMBURGUESA = Target.the("Icono Menú Hamburguesa")
+            .locatedBy(".elementor-menu-toggle"); // Clase común en sitios CFA / Elementor
 
-    public static final Target MENU_DESPLEGABLE = Target.the("Menú desplegable móvil")
-            .located(By.cssSelector(".mobile-menu, .nav-menu.active, [class*='mobile-nav']"));
+    public static final Target CONTENEDOR_MENU_DESPLEGADO = Target.the("Contenedor menú móvil")
+            .locatedBy("//nav[contains(@class,'elementor-nav-menu--dropdown')] | //ul[contains(@id,'menu-1-')]");
 
-    public static final Target SUBMENU_LINEAS_ATENCION = Target.the("Submenú Líneas de Atención")
-            .located(By.linkText("Líneas de atención"));
+    public static Target OPCION_MENU_MOVIL(String nombreOpcion) {
+        return Target.the("Opción de menú: " + nombreOpcion)
+                .locatedBy("//ul[contains(@class,'elementor-nav-menu--dropdown')]//a[contains(text(),'{0}')]");
+    }
+
+    public static final Target SUBMENU_LINEAS = Target.the("Submenú Líneas de atención")
+            .locatedBy("//a[contains(text(),'Líneas de atención')]");
 
     public static final Target SUBMENU_HORARIOS = Target.the("Submenú Horarios de Oficina")
             .located(By.linkText("Horarios de Oficina"));

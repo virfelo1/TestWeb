@@ -26,8 +26,8 @@ public class PaginaInicio {
     public static final Target MENU_BENEFICIOS = Target.the("Menú Beneficios")
             .located(By.linkText("Beneficios"));
 
-    public static final Target MENU_CANALES_CONTACTO = Target.the("Menú Canales de Contacto")
-            .located(By.xpath("//a[contains(text(),'Canales de contacto')]"));
+    public static final Target MENU_CANALES = Target.the("Menú Canales de Contacto")
+            .locatedBy("//a[contains(text(),'Canales de contacto')]");
 
     public static final Target MENU_SERVICIOS_LINEA = Target.the("Menú Servicios en Línea")
             .located(By.xpath("//a[contains(text(),'Servicios en línea')]"));

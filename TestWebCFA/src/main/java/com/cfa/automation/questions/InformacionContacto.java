@@ -6,22 +6,22 @@ import net.serenitybdd.screenplay.abilities.BrowseTheWeb;
 import org.openqa.selenium.By;
 
 public class InformacionContacto implements Question<Boolean> {
-
-    private final String textoEsperado;
+    private String textoEsperado;
 
     public InformacionContacto(String textoEsperado) {
         this.textoEsperado = textoEsperado;
     }
 
-    public static InformacionContacto contieneTexto(String texto) {
-        return new InformacionContacto(texto);
-    }
-
     @Override
     public Boolean answeredBy(Actor actor) {
-        String paginaTexto = BrowseTheWeb.as(actor).getDriver()
-                .findElement(By.tagName("body"))
-                .getText();
-        return paginaTexto.contains(textoEsperado);
+        // Obtenemos todo el texto de la página o del contenedor de contactos
+        String textoPagina = BrowseTheWeb.as(actor).getDriver().findElement(org.openqa.selenium.By.tagName("body")).getText();
+
+        // Limpiamos espacios dobles y comparamos
+        return textoPagina.replace(" ", "").contains(textoEsperado.replace(" ", ""));
+    }
+
+    public static InformacionContacto contieneTexto(String texto) {
+        return new InformacionContacto(texto);
     }
 }

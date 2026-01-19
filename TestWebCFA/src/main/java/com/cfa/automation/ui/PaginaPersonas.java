@@ -6,10 +6,10 @@ import org.openqa.selenium.By;
 public class PaginaPersonas {
 
     public static final Target SECCION_AHORRO = Target.the("Sección de Ahorro")
-            .located(By.xpath("//*[contains(@id,'ahorro') or contains(text(),'Ahorro')]"));
+            .located(By.xpath("//h2[contains(.,'Ahorro')] | //h3[contains(.,'Ahorro')]"));
 
     public static final Target SECCION_CREDITO = Target.the("Sección de Crédito")
-            .located(By.xpath("//*[contains(@id,'credito') or contains(text(),'Crédito')]"));
+            .locatedBy("//h2[contains(.,'Crédito')] | //section[contains(@id,'credito')] | //div[contains(@class,'elementor-widget-container')]//h2[contains(text(),'Crédito')]");
 
     public static final Target PRODUCTOS_AHORRO = Target.the("Productos de Ahorro")
             .located(By.xpath("//div[contains(@class,'producto') or contains(@class,'card')]//h3 | //div[contains(@class,'producto') or contains(@class,'card')]//h4"));

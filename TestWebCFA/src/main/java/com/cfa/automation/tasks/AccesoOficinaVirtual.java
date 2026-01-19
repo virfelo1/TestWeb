@@ -1,24 +1,21 @@
 package com.cfa.automation.tasks;
 
-import com.cfa.automation.interactions.EsperarCarga;
-import com.cfa.automation.ui.PaginaInicio;
-import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
+import net.serenitybdd.screenplay.Tasks;
 import net.serenitybdd.screenplay.actions.Click;
-
-import static net.serenitybdd.screenplay.Tasks.instrumented;
+import com.cfa.automation.ui.PaginaInicio;
 
 public class AccesoOficinaVirtual implements Task {
 
+    // ESTO ES LO QUE FALTA: El método que llama el Step Definition
     public static AccesoOficinaVirtual desdeInicio() {
-        return instrumented(AccesoOficinaVirtual.class);
+        return Tasks.instrumented(AccesoOficinaVirtual.class);
     }
 
     @Override
-    public <T extends Actor> void performAs(T actor) {
+    public <T extends net.serenitybdd.screenplay.Actor> void performAs(T actor) {
         actor.attemptsTo(
-                Click.on(PaginaInicio.BOTON_OFICINA_VIRTUAL),
-                EsperarCarga.durante(5)
+                Click.on(PaginaInicio.BOTON_OFICINA_VIRTUAL)
         );
     }
 }

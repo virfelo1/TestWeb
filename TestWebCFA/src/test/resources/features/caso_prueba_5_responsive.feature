@@ -15,6 +15,9 @@ Característica: Validación del menú responsive y funcionalidad móvil
     Cuando el usuario hace clic en el menú hamburguesa
     Entonces el menú debe desplegarse mostrando todas las opciones
     Y las opciones del menú deben ser seleccionables
-    Y el botón "Ingreso Oficina Virtual" debe permanecer visible
+    # --- Nuevos pasos para la navegación a servicios ---
+    Y navega a la sección de servicios en línea desde el menú
+    Entonces el botón "Accede a la oficina virtual aquí" debe ser clickeable tras scroll
+    # --------------------------------------------------
     Y todo el contenido debe adaptarse sin scroll horizontal
     Y las imágenes deben redimensionarse correctamente

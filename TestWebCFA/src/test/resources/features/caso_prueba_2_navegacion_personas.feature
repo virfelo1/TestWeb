@@ -9,6 +9,7 @@ Característica: Validación de navegación al módulo de Personas
     Dado que el usuario está en la página principal de CFA
 
   Escenario: Navegar a la sección Personas y verificar productos
+    Y cierra el popup publicitario si aparece
     Cuando el usuario hace clic en el menú "Personas"
     Entonces la página debe redirigir a "https://www.cfa.com.co/personas/"
     Y la sección de "Ahorro" debe ser visible

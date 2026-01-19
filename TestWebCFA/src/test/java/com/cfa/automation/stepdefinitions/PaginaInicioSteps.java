@@ -74,10 +74,11 @@ public class PaginaInicioSteps {
 
     @Cuando("cierra el popup publicitario si aparece")
     public void cierraElPopupPublicitarioSiAparece() {
-        logger.info("Paso CUANDO: cerrando el popup publicitario si aparece");
-        // Ejecuta la interacción multiselector que definiste
-        theActorInTheSpotlight().attemptsTo(CerrarPopup.siAparece());
-        logger.debug("Intento de cerrar popup completado");
+        logger.info("Intentando cerrar popup de forma segura...");
+        // NO USAR WaitUntil aquí, porque si no aparece, lanza la AssertionError que viste
+        theActorInTheSpotlight().attemptsTo(
+                CerrarPopup.siAparece()
+        );
     }
 
     @Entonces("la página debe cargar completamente en menos de {int} segundos")
